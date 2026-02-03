@@ -43,4 +43,6 @@ userSchema.statics.build = (createUserDto: CreateUserDto) => {
     return new User(createUserDto);
 }
 
-export const User = mongoose.model<UserDoc, UserModel>('User', userSchema)
+const User = (mongoose.models.User as UserModel)|| mongoose.model<UserDoc, UserModel>('User', userSchema)
+
+export default User;

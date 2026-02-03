@@ -1,7 +1,7 @@
 import { Router , Request , Response, NextFunction } from "express";
 import Post from '../../models/post'
 import { BadRequestError , uploadImages } from "../../../common";
-import { User } from "../../models/user";
+import  User  from "../../models/user";
 import fs from 'fs';
 import path from 'path';
 const router = Router()

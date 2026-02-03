@@ -1,7 +1,7 @@
 import { Router, Request, Response, NextFunction } from "express"
 import Post from "../../models/post"
 import { BadRequestError } from "../../../common";
-import { User, UserDoc} from '../../models/user'
+import User, {UserDoc} from '../../models/user'
 const router = Router()
 
 router.delete('/api/post/delete/:id', async(req: Request, res: Response, next: NextFunction)=> {

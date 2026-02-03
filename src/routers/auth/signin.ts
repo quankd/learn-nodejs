@@ -1,6 +1,6 @@
 import { Router, Request, Response, NextFunction } from "express";
 
-import { User } from "../../models/user";
+import  User  from "../../models/user";
 
 import { authenticationService, BadRequestError } from "../../../common";
 import jwt from "jsonwebtoken";
