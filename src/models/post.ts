@@ -29,7 +29,7 @@ const postSchema = new mongoose.Schema({
     },
     images: [
         {
-            src: { type: String , required: true}
+            src: { type: String , required: false}
         }
     ],
     comments: [

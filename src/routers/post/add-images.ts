@@ -7,6 +7,8 @@ const router = Router()
 
 router.post('/post/:id/add/images', async(req: Request, res: Response, next: NextFunction) =>{
     const { id } = req.params;
+    console.log('req.files', req.files);
+    console.log("id"    , id);
      if(!req.files) return next(new BadRequestError('Images are required'))
         
     let images: Array<Express.Multer.File>

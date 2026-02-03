@@ -25,6 +25,6 @@ const commentSchema = new mongoose.Schema({
 });
 commentSchema.statics.build = (createCommentDto: CreateCommentDto) => new Comment(createCommentDto)
 
-const Comment = mongoose.model<CommentDoc, CommentModel>('Comment', commentSchema)
+const Comment = (mongoose.models.Comment as CommentModel) || mongoose.model<CommentDoc, CommentModel>('Comment', commentSchema)
 
 export default Comment;
