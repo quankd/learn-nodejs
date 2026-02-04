@@ -34,6 +34,7 @@ router.post(
       fs.unlink(path.join('upload/' + file.filename), (err)=>{})
       return srcObj;
       }),
+      author: req.currentUser!.userId,
     });
 
     await newPost.save();

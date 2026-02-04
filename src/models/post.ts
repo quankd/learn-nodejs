@@ -5,13 +5,15 @@ export interface PostDoc extends mongoose.Document{
     title: string,
     content: string,
     images: Array<{ src: string }>,
-    comments: Array<CommentDoc>
+    comments: mongoose.Types.ObjectId[]; //Array<CommentDoc>
+    author: mongoose.Types.ObjectId;
 }
 
 export interface CreatePostDto{
     title: string,
     content: string
     images: Array<{ src: string }>
+    author: string;    
 }
 
 export interface PostModel extends mongoose.Model<PostDoc>{
@@ -38,7 +40,12 @@ const postSchema = new mongoose.Schema({
             ref: 'Comment'
 
         }
-    ]
+    ],
+    author: {
+        type: mongoose.Types.ObjectId,
+        ref: 'User',
+        required: true
+    }
 });
 
 postSchema.statics.build = (createPostDto: CreatePostDto) => new Post(createPostDto)

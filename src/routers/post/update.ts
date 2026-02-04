@@ -1,30 +1,33 @@
 import { Request, Response, NextFunction, Router } from "express";
-import Post from '../../models/post'
-import { BadRequestError } from "../../../common";
+import Post from "../../models/post";
+import { BadRequestError, currentUser } from "../../../common";
 const router = Router();
 
-router.post('/api/post/update/:id', async(req: Request, res: Response, next: NextFunction)=>{
-    const { id } = req.params;
-    
+router.post(
+  "/api/post/update/:id",
+  async (req: Request, res: Response, next: NextFunction) => {
+    const { id } = req.params as {id: string} ;
+
     const { title, content } = req.body;
 
-    if(!id){
-        return next(new BadRequestError('post id is required! '))
-
+    const post = await Post.findById(id);
+    if (!post) {
+      return next(new BadRequestError("post not found!"));
     }
-    let updatedPost;
 
-    try{
-        updatedPost = await Post.findOneAndUpdate(
-            {_id: id}, 
-            {$set: {title, content}}, 
-            {new: true}
-        )
-    } catch(err) {
-        return next(new BadRequestError('post cannot be updated! '))
-
+    if (post.author.toString() !== req.currentUser?.userId) {
+      return next(
+        new BadRequestError("Ban khong co quyen update bai dang nay!"),
+      );
     }
-    res.status(200).send(updatedPost)
-})
+    const updatedPost = await Post.findOneAndUpdate(
+      { _id: id},
+      { $set: { title, content } },
+      { new: true },
+    );
 
-export { router as updatePostRouter }
+    res.status(200).send(updatedPost);
+  },
+);
+
+export { router as updatePostRouter };

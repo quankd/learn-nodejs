@@ -1,13 +1,13 @@
 import mongoose from "mongoose"
 
 export interface CommentDoc extends mongoose.Document{
-    userName: string,
-    content: string
+    content: string,
+    author: mongoose.Types.ObjectId;
 }
 
 export interface CreateCommentDto{
-    userName: string,
-    content: string
+    content: string,
+    author: string;
 }
 
 export interface CommentModel extends mongoose.Model<CommentDoc>{
@@ -15,11 +15,13 @@ export interface CommentModel extends mongoose.Model<CommentDoc>{
 }
 
 const commentSchema = new mongoose.Schema({
-    userName: {
-        type: String
-    },
     content: {
         type: String,
+        required: true
+    },
+    author: {
+        type: mongoose.Types.ObjectId,
+        ref: 'User',
         required: true
     }
 });
