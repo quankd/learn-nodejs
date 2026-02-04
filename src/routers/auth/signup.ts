@@ -24,7 +24,6 @@ router.post(
   async (req: Request, res: Response, next: NextFunction) => {
     try {
       const { email, password } = req.body;
-        console.log(req.body)
       const user = await User.findOne({ email });
       if (user) return next(new BadRequestError("User already exists"));
 
@@ -43,7 +42,6 @@ router.post(
 
       res.status(201).send(newUser);
     } catch (err) {
-        console.log(err);
       return next(err);
     }
   },

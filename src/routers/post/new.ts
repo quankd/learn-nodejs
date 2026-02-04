@@ -11,7 +11,6 @@ router.post(
   uploadImages,
   async (req: Request, res: Response, next: NextFunction) => {
     const { title, content } = req.body;
-    console.log("hello!!!");
 
     // if (!req.files) return next(new BadRequestError("Images are required"));
 

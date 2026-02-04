@@ -18,8 +18,8 @@ router.delete('/api/post/delete/:id', async(req: Request, res: Response, next: N
     } catch(err){
         next(new Error('post cannot be deleted! '))
     }
-    const user = await User.findOneAndUpdate( {_id: req.currentUser!.userId},
-    { $pull: {posts: id}}, {new: true})
+    const user = await User.findOneAndDelete( {_id: req.currentUser!.userId},
+    { $pull: {posts: id}})
     if(!user) return next(new Error());
 
     res.status(200).json({user})
